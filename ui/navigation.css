@@ -1,0 +1,53 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme inline {
+  --color-primary: var(--nav-primary);
+  --color-primary-foreground: var(--nav-primary-ink);
+  --color-accent: var(--nav-accent);
+  --color-accent-foreground: var(--nav-ink);
+  --color-ring: var(--nav-ring);
+}
+:root {
+  --nav-surface: #faf5e9;
+  --nav-edge: #d4bba7;
+  --nav-ink: #594332;
+  --nav-primary: #69442e;
+  --nav-primary-ink: #fff4db;
+  --nav-accent: #ebdec6;
+  --nav-ring: #9d632b;
+}
+:root[data-theme="dark"] {
+  --nav-surface: #26313d;
+  --nav-edge: #756854;
+  --nav-ink: #eedebf;
+  --nav-primary: #ecd5a2;
+  --nav-primary-ink: #2d251b;
+  --nav-accent: #3c4650;
+  --nav-ring: #ffe0a2;
+}
+[data-office-view="office"] [data-office-panel]:not([data-office-panel="office"]),
+[data-office-view="teams"] [data-office-panel]:not([data-office-panel="teams"]),
+[data-office-view="tasks"] [data-office-panel]:not([data-office-panel="tasks"]) { display: none; }
+
+#office-navigation:not(:empty) {
+  position: sticky; top: 0; z-index: 5;
+  margin: 0 0 16px;
+  padding: 6px;
+  border: 1px solid var(--nav-edge);
+  border-radius: 10px;
+  background: var(--nav-surface);
+  box-shadow: 0 2px 8px #20160f14;
+}
+.voxel-navigation { display: flex; gap: 5px; color: var(--nav-ink); }
+.voxel-navigation a { min-height: 44px; text-decoration: none; }
+.voxel-navigation a:focus-visible { outline: 2px solid var(--nav-ring); outline-offset: -2px; }
+.voxel-navigation a[data-variant="ghost"] { color: var(--nav-ink); }
+[data-office-view] .voxel-panel-heading { display: block; margin-bottom: 10px; }
+.voxel-panel-heading { display: none; }
+.voxel-tasks-empty { display: none; }
+#hive[hidden] + #desk[hidden] + .voxel-tasks-empty { display: block; }
+@media (max-width: 550px) {
+  .voxel-navigation { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .voxel-navigation a { padding-inline: 6px; gap: 5px; }
+}
